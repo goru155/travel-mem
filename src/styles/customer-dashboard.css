@@ -1,0 +1,90 @@
+/* =========================
+   CORE APP THEME (SHARED)
+   ========================= */
+
+:root{
+  --bg: #051022;
+  --card: #071426;
+  --panel: rgba(255,255,255,0.02);
+  --glass: rgba(255,255,255,0.03);
+
+  --text: #e6eef6;
+  --muted: #9aa9bf;
+
+  --accent: #49d6c4;
+  --accent-2: #6be3f0;
+  --danger: #ff6b6b;
+
+  --container: 1180px;
+  --radius: 14px;
+
+  --shadow-lg: 0 18px 60px rgba(2,6,23,0.6);
+  --shadow-sm: 0 8px 22px rgba(2,6,23,0.45);
+}
+
+/* =========================
+   BASE RESET
+   ========================= */
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg, #020617 0%, var(--bg) 100%);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto;
+}
+
+/* =========================
+   COMMON SURFACES
+   ========================= */
+
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.014),
+    rgba(255,255,255,0.008)
+  );
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: var(--shadow-lg);
+}
+
+/* =========================
+   TEXT HELPERS
+   ========================= */
+
+.muted {
+  color: var(--muted);
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #041212;
+  border: none;
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.stat-card,
+.chart-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255,255,255,0.03);
+}

@@ -1,0 +1,20 @@
+﻿rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // allow authenticated users to read/write their own memory folder
+    match /memories/{userId}/{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // dealer-only uploads
+    match /dealer_uploads/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.token.role == "dealer";
+    }
+
+    // fallback: deny everything else (safe default)
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
